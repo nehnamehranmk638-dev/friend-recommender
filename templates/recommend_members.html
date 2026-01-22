@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Recommend Members for {{ project_name }}</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f7f6; margin: 0; padding: 40px; }
+        .container { max-width: 800px; margin: auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        h1 { color: #333; }
+        .user-card { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #eee; }
+        .user-card:last-child { border-bottom: none; }
+        .user-info h3 { margin: 0; color: #0056b3; }
+        .user-info p { margin: 5px 0 0; color: #555; font-size: 0.9em; }
+        .invite-btn { padding: 8px 16px; font-size: 0.9em; cursor: pointer; border-radius: 5px; border: none; transition: background-color 0.2s; }
+        .invite-btn.invite { background-color: #28a745; color: white; }
+        .invite-btn.invite:hover { background-color: #218838; }
+        .invite-btn:disabled { background-color: #ccc; cursor: not-allowed; }
+        .home-link { display: inline-block; margin-top: 20px; text-decoration: none; background-color: #007bff; color: white; padding: 10px 15px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Member Recommendations for "{{ project_name }}"</h1>
+        {% if recommendations %}
+            <div class="user-list">
+                {% for user in recommendations %}
+                    <div class="user-card">
+                        <div class="user-info">
+                            <h3>{{ user.name }}</h3>
+                            <p>Matching Skills: {{ user.common_skills | join(', ') }}</p>
+                        </div>
+                        {% if user.name in invited_users %}
+                            <button class="invite-btn" disabled>Invited</button>
+                        {% else %}
+                            <button class="invite-btn invite" data-project="{{ project_name }}" data-invitee="{{ user.name }}">Invite</button>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No users found with the required skills for this project.</p>
+        {% endif %}
+        <a href="{{ url_for('friends') }}" class="home-link">Back to Dashboard</a>
+    </div>
+
+    <script>
+        document.querySelectorAll('.invite-btn.invite').forEach(button => {
+            button.addEventListener('click', function() {
+                const project = this.dataset.project;
+                const invitee = this.dataset.invitee;
+                this.disabled = true;
+                this.textContent = 'Sending...';
+
+                fetch('/invite', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ project_name: project, invitee_name: invitee })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        this.textContent = 'Invited';
+                    } else {
+                        alert('Failed to send invite. Please try again.');
+                        this.textContent = 'Invite';
+                        this.disabled = false;
+                    }
+                })
+                .catch(err => {
+                    console.error('Error:', err);
+                    alert('An error occurred.');
+                    this.textContent = 'Invite';
+                    this.disabled = false;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

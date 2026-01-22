@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Recommendations</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+        body {
+            background: #fff;
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+        }
+        .login-btn {
+            position: absolute;
+            top: 25px;
+            right: 40px;
+            font-family: 'Share Tech Mono', monospace;
+            text-decoration: none;
+            background-color: #007bff;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: background-color 0.2s ease;
+        }
+        .login-btn:hover {
+            background-color: #0056b3;
+        }
+        .invites-btn {
+            position: absolute;
+            top: 25px;
+            right: 145px;
+            font-family: 'Share Tech Mono', monospace;
+            text-decoration: none;
+            background-color: #ffc107;
+            color: black;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: background-color 0.2s ease;
+        }
+        .invites-btn:hover {
+            background-color: #e0a800;
+        }
+        .header-title {
+            font-family: 'Georgia', serif;
+            color: #191970;
+            font-weight: bold;
+            font-size: 2.2em;
+            margin-top: 60px;
+            margin-left: 120px;
+        }
+        .main-container {
+            display: flex;
+            flex-direction: row;
+            margin-left: 120px;
+            margin-top: 40px;
+            align-items: flex-start;
+        }
+        .left-box {
+            width: 450px;
+        }
+        .user-card {
+            border-radius: 55px;
+            background: #1408a5;
+            color: #fff;
+            font-family: 'Share Tech Mono', 'Consolas', monospace;
+            font-size: 1.8em;
+            font-weight: 400;
+            padding: 44px 48px;
+            letter-spacing: 0.1em;
+        }
+        .user-card h4, .user-card p { margin: 0; padding: 0; }
+        .user-card h4 { font-size: 1.2em; font-weight: normal; }
+        .user-card p { font-size: 0.8em; margin-top: 18px; }
+        .create-project-btn, .show-projects-btn {
+            display: block;
+            width: 98%;
+            margin-top: 20px;
+            padding: 15px 0;
+            text-align: center;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.2em;
+            transition: background-color 0.2s ease;
+            letter-spacing: 0.05em;
+        }
+        .create-project-btn { background-color: #28a745; }
+        .create-project-btn:hover { background-color: #218838; }
+        .show-projects-btn { background-color: #17a2b8; }
+        .show-projects-btn:hover { background-color: #138496; }
+        .content-right-section {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 50px;
+            margin-left: 100px;
+            margin-top: 36px;
+        }
+        .recommend-list { display: flex; flex-direction: column; gap: 25px; }
+        .friend-row { display: flex; align-items: center; justify-content: space-between; width: 500px; }
+        .friend-info { display: flex; flex-direction: column; }
+        .friend-name { font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-size: 2.3em; color: #151515; letter-spacing: 0.03em; }
+        .friend-reason { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.9em; color: #555; margin-top: 4px; }
+        .friend-btn {
+            background: #1fc86c;
+            color: #292929;
+            font-size: 1.5em;
+            font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+            border: none;
+            border-radius: 12px;
+            padding: 8px 20px;
+            cursor: pointer;
+            letter-spacing: 0.1em;
+            transition: background 0.2s, color 0.2s;
+            margin-left: 20px;
+            white-space: nowrap;
+        }
+        .friend-btn.is-friend {
+            background: #219653;
+            color: #fff;
+            font-size: 2em;
+            padding: 6px 22px;
+            letter-spacing: 0.13em;
+        }
+        .friends-list-container {
+            width: 350px;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px 25px;
+            background-color: #f9f9fa;
+        }
+        .friends-list-container h3 {
+            font-family: 'Georgia', serif;
+            color: #191970;
+            font-size: 1.5em;
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #1408a5;
+            padding-bottom: 10px;
+        }
+        .friends-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .friend-item {
+            font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+            font-size: 1.6em;
+            color: #333;
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .friend-item:last-child {
+            border-bottom: none;
+        }
+        .remove-friend-btn {
+            background-color: #f0f0f0;
+            color: #555;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 4px 12px;
+            font-family: 'Helvetica Neue', sans-serif;
+            font-size: 0.75em;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        .remove-friend-btn:hover {
+            background-color: #e2e2e2;
+            border-color: #999;
+        }
+        .no-friends-text {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #666;
+        }
+        .bottom-img { display: block; width: 820px; margin: 44px auto 0 auto; }
+    </style>
+</head>
+<body>
+    <a href="{{ url_for('view_invites') }}" class="invites-btn">Invites</a>
+    <a href="{{ url_for('login') }}" class="login-btn">Logout</a>
+
+    <div class="header-title">Recommendations</div>
+    <div class="main-container">
+        <div class="left-box">
+            <div class="user-card">
+                <h4>{{ name }}</h4>
+                <p>Email: {{ email }}</p>
+            </div>
+            <a href="{{ url_for('project') }}" class="create-project-btn">Create Project</a>
+            <a href="{{ url_for('my_projects') }}" class="show-projects-btn">Show Projects</a>
+        </div>
+
+        <div class="content-right-section">
+            <div class="recommend-list">
+                {% if friend_suggestions %}
+                    {% for person in friend_suggestions %}
+                    <div class="friend-row">
+                        <div class="friend-info">
+                            <span class="friend-name">{{ person.name }}</span>
+                            <span class="friend-reason">{{ person.reason }}</span>
+                        </div>
+                        
+                        {% if person.is_friend %}
+                            <button class="friend-btn is-friend">Friends</button>
+                        {% else %}
+                            <button class="friend-btn">Add Friend</button>
+                        {% endif %}
+
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p>No new friend recommendations right now.</p>
+                {% endif %}
+            </div>
+
+            <div class="friends-list-container">
+                <h3>Your Friends</h3>
+                <div id="friends-list-wrapper">
+                    {% if current_friends %}
+                        <ul class="friends-list">
+                            {% for friend in current_friends %}
+                                <li class="friend-item">
+                                    <span>{{ friend }}</span>
+                                    <button class="remove-friend-btn" data-friend-name="{{ friend }}">Remove</button>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="no-friends-text">You haven't added any friends yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <img src="{{ url_for('static', filename='recommendations.png.jpg') }}" alt="illustration" class="bottom-img">
+
+    <script>
+        document.querySelectorAll('.friend-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const friendRow = this.closest('.friend-row');
+                const friendName = friendRow.querySelector('.friend-name').textContent;
+                const isFriend = this.textContent === 'Friends';
+                const action = isFriend ? 'remove_friend' : 'add_friend';
+                const endpoint = `/${action}`;
+                this.disabled = true;
+                fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ friend_name: friendName })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        if (action === 'add_friend') {
+                            this.textContent = 'Friends';
+                            this.classList.add('is-friend');
+                        } else {
+                            this.textContent = 'Add Friend';
+                            this.classList.remove('is-friend');
+                        }
+                    } else {
+                        console.error('API Error:', data.message);
+                        alert(`Could not complete request for ${friendName}. Please try again.`);
+                    }
+                })
+                .catch(error => {
+                    console.error('Network Error:', error);
+                    alert(`A network error occurred. Please try again.`);
+                })
+                .finally(() => {
+                    this.disabled = false;
+                });
+            });
+        });
+
+        document.querySelectorAll('.remove-friend-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const friendName = this.dataset.friendName;
+                const listItem = this.closest('.friend-item');
+                
+                if (!confirm(`Are you sure you want to remove ${friendName} from your friends?`)) {
+                    return;
+                }
+
+                this.disabled = true;
+
+                fetch('/remove_friend', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ friend_name: friendName })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        listItem.style.transition = 'opacity 0.4s ease';
+                        listItem.style.opacity = '0';
+                        setTimeout(() => {
+                            listItem.remove();
+                            const list = document.querySelector('.friends-list');
+                            if (list && list.children.length === 0) {
+                                const wrapper = document.getElementById('friends-list-wrapper');
+                                wrapper.innerHTML = `<p class="no-friends-text">You haven't added any friends yet.</p>`;
+                            }
+                        }, 400);
+                    } else {
+                        alert(`Failed to remove ${friendName}. Please try again.`);
+                        this.disabled = false;
+                    }
+                })
+                .catch(error => {
+                    console.error('Network Error:', error);
+                    alert('A network error occurred.');
+                    this.disabled = false;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

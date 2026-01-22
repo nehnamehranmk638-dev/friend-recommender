@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Invitations</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f7f6; margin: 0; padding: 40px; }
+        .container { max-width: 800px; margin: auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        h1 { color: #333; }
+        .invite-card { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #eee; transition: opacity 0.4s ease; }
+        .invite-info p { margin: 0; }
+        .invite-info .project-name { font-weight: bold; color: #0056b3; }
+        .invite-info .leader-name { color: #555; font-size: 0.9em; }
+        .actions button { margin-left: 10px; padding: 8px 16px; font-size: 0.9em; cursor: pointer; border-radius: 5px; border: none; color: white; }
+        .accept-btn { background-color: #28a745; }
+        .decline-btn { background-color: #dc3545; }
+        .home-link { display: inline-block; margin-top: 20px; text-decoration: none; background-color: #007bff; color: white; padding: 10px 15px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Your Project Invitations</h1>
+        <div id="invites-list">
+            {% if invitations %}
+                {% for invite in invitations %}
+                    <div class="invite-card" data-id="{{ invite[0] }}">
+                        <div class="invite-info">
+                            <p class="project-name">{{ invite[1] }}</p>
+                            <p class="leader-name">Invited by: {{ invite[2] }}</p>
+                        </div>
+                        <div class="actions">
+                            <button class="accept-btn">Accept</button>
+                            <button class="decline-btn">Decline</button>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>You have no pending invitations.</p>
+            {% endif %}
+        </div>
+         <a href="{{ url_for('friends') }}" class="home-link">Back to Dashboard</a>
+    </div>
+
+    <script>
+        document.getElementById('invites-list').addEventListener('click', function(event) {
+            const button = event.target;
+            const card = button.closest('.invite-card');
+            if (!card || !button.matches('button')) return;
+
+            const invitationId = card.dataset.id;
+            const action = button.classList.contains('accept-btn') ? 'accepted' : 'declined';
+            
+            card.querySelectorAll('button').forEach(btn => btn.disabled = true);
+
+            fetch('/handle_invite', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ invitation_id: invitationId, action: action })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    card.style.opacity = '0';
+                    setTimeout(() => card.remove(), 400);
+                } else {
+                    alert('Action failed. Please try again.');
+                    card.querySelectorAll('button').forEach(btn => btn.disabled = false);
+                }
+            })
+            .catch(err => {
+                console.error('Error:', err);
+                alert('An error occurred.');
+                card.querySelectorAll('button').forEach(btn => btn.disabled = false);
+            });
+        });
+    </script>
+</body>
+</html>

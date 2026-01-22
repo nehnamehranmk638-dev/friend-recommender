@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Friend Recommendation System - Signup</title>
+    <style>
+        body {
+            background-color: #fcfcfc;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .container {
+            background-color: #fff;
+            width: 900px;
+            margin: 50px auto;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(40,60,120,0.12);
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0px;
+        }
+        .friendtext {
+            margin-right: 50px;
+            text-align: center;
+        }
+        .friendtext h2 {
+             font-family: 'Times New Roman', serif;
+            color: #29388e;
+            font-size: 2em;
+            margin-bottom: 30px;
+        }
+        .friendtext img {
+            width: 370px;
+            height: 370px;
+            object-fit: contain;
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            border-radius: 16px;
+            border: 2.5px solid #dedede;
+        }
+        .right {
+            min-width: 340px;
+        }
+        .right h1 {
+            color: #29388e;
+            font-size: 2.5em;
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        button {
+            cursor: pointer;
+            padding: 10px 30px;
+            font-size: 1.13rem;
+            background-color: #323d7a;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            font-family: 'Times New Roman', serif;
+        }
+        .label {
+            font-size: 1.1em;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .input {
+            width: 260px;
+            height: 35px;
+            border: 1.5px solid #3a3042;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            padding-left: 10px;
+            font-size: 1em;
+        }
+        .signup-btn {
+            width: 110px;
+            height: 35px;
+            background: #29388e;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.08em;
+            cursor: pointer;
+            margin-top: 14px;
+        }
+        .login-link {
+            margin-top: 23px;
+            color: #29388e;
+            font-size: 1em;
+            text-decoration: underline;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="friendtext">
+            <h2>Friend recommendation System</h2>
+            <img src="{{ url_for('static', filename='friend.jpg') }}" alt="friend system" />
+        </div>
+        <div class="right">
+            <h1>SIGNUP</h1>
+            <form  method="POST">
+                <label class="label">Username:</label>
+                <input type="text" id="username"class="input" name="username" required>
+
+                <label class="label">Email:</label>
+                <input type="email" id="email" name="email" class="input" required>
+
+                <label class="label">Create Password:</label>
+                <input type="password" id="password" name="password" class="input" required>
+                <br>
+                <button type="submit">Signup</button>
+            </form>
+            <a href="{{url_for('login')}}" class="login-link">Already have an account? Login here</a>
+        </div>
+    </div>
+</body>
+</html>

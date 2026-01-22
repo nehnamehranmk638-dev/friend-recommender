@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CREATE PROJECT</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('{{ url_for("static", filename="hahaha.jpg") }}') no-repeat center center fixed;
+      background-size: cover;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      min-height: 100vh;
+    }
+    .main {
+      text-align: center;
+      color: #ffffff;
+      margin-top: 60px;
+      font-size: 2.5em;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-shadow: 0 3px 12px rgba(30,50,120,0.3);
+    }
+    .container {
+      width: 900px;
+      margin: 65px auto 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 100px;
+    }
+    .left-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .label {
+      color: #fff;
+      font-size: 1.1em;
+      margin-bottom: 7px;
+    }
+    #projectTitle {
+      width: 300px;
+      font-size: 1.1em;
+      padding: 9px 13px;
+      border-radius: 7px;
+      border: none;
+      outline: none;
+      margin-bottom: 14px;
+      font-family: inherit;
+    }
+    #skillsBox {
+      width: 300px;
+      height: 70px;
+      border-radius: 6px;
+      border: none;
+      font-size: 1em;
+      padding: 12px;
+      font-family: inherit;
+      margin-bottom: 13px;
+      resize: none;
+      outline: none;
+      background: #fff;
+      color: #2b2b2b;
+    }
+    #skillsBox::placeholder {
+      color: #8abcdc;
+    }
+    .submit-button {
+      padding: 10px 35px;
+      background: #297abd;
+      border-radius: 20px;
+      font-size: 1.13em;
+      color: #eaeef5;
+      border: none;
+      font-family: inherit;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 9px;
+      letter-spacing: 1.1px;
+      box-shadow: 0 3px 12px rgba(49,117,144,.09);
+      transition: background 0.2s;
+    }
+    .submit-button:active {
+      background: #184575;
+    }
+    .flash {
+        padding: 15px;
+        margin: 20px auto;
+        border-radius: 5px;
+        width: 50%;
+        text-align: center;
+        color: #fff;
+    }
+    .flash.success { background-color: #27c67d; }
+    .flash.danger { background-color: #e74c3c; }
+    .flash.warning { background-color: #f39c12; }
+  </style>
+</head>
+<body>
+  <div class="main">CREATE PROJECT</div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="container">
+    <form method="POST" action="{{ url_for('project') }}">
+      <div class="left-panel">
+        <div class="label">Add project title</div>
+        <input id="projectTitle" type="text" name="name" placeholder="Enter project title" required>
+
+        <div class="label">Add required skills</div>
+        <textarea id="skillsBox" name="skills" placeholder="e.g., Python, Flask, JavaScript" required></textarea>
+        
+        <button type="submit" class="submit-button">CREATE PROJECT</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

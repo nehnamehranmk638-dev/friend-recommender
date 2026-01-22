@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Friend Recommendation System Login</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    height: 100vh;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .container {
+    display: flex;
+    max-width: 900px;
+    width: 90%;
+    min-height: 570px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    background: #fff;
+  }
+  .left {
+    flex: 1.1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 32px 12px 12px 12px;
+    font-family: 'Times New Roman', serif;
+    font-style: italic;
+    color: #323d7a;
+  }
+  .left .title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: #323d7a;
+  }
+  .left img {
+    width: 370px;
+    height: 370px;
+    object-fit: contain;
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border-radius: 16px;
+    border: 2.5px solid #dedede;
+  }
+  .right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 48px 24px 12px 24px;
+    font-family: 'Times New Roman', serif;
+  }
+  .right h1 {
+    font-size: 2.3rem;
+    font-weight: bold;
+    color: #323d7a;
+    margin-bottom: 38px;
+    font-family: 'Times New Roman', serif;
+  }
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 1.14rem;
+    font-family: 'Times New Roman', serif;
+  }
+  input[type=text], input[type=password] {
+    width: 260px;
+    padding: 9px 8px;
+    margin-bottom: 22px;
+    border: 2px solid #856e87;
+    border-radius: 11px;
+    font-size: 1rem;
+    font-family: 'Times New Roman', serif;
+  }
+  button {
+    cursor: pointer;
+    padding: 10px 30px;
+    font-size: 1.13rem;
+    background-color: #323d7a;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-family: 'Times New Roman', serif;
+  }
+  .signup {
+    font-size: 1.04rem;
+    color: #2e22af;
+    cursor: pointer;
+    text-decoration: underline;
+    margin-top: 20px;
+    font-family: 'Times New Roman', serif;
+  }
+  .signup:hover {
+    color: #4d36db;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="left">
+    <div class="title">Friend recommendation System</div>
+    <img src="{{ url_for('static', filename='friend.jpg') }}" alt="friends" />
+  </div>
+  <div class="right">
+    <h1>LOGIN</h1>
+    <form method="post" id="loginForm" autocomplete="off">
+      <label for="username">Username:</label>
+      <input type="text" id="username" name="username" />
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" />
+      <br>
+      <button type="submit">Login</button>
+    </form>
+    {% if mess %}
+      <p style ="color: red">{{mess}}</p>
+    {% endif %}
+    <div class="signup">
+  <a href="{{url_for('signup')}}" style="color: #2e22af; text-decoration: underline; font-family: 'Times New Roman', serif;">New User? Sign up here</a></div>
+ </div>
+</div>
+<!--<script>
+  document.getElementById('loginForm').onsubmit = function(event) {
+    event.preventDefault();
+    const username = event.target.username.value.trim();
+    const password = event.target.password.value.trim();
+    if (username === 'shiva' && password === '1234') {
+      window.location.href = 'friends.html';
+    } else {
+      alert('Invalid username or password.');
+    }
+  };-->
+</script>
+</body>
+</html>
