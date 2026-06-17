@@ -59,24 +59,6 @@ Whether users are looking for teammates for a project, collaborators for a start
 
 ---
 
-## Project Structure
-
-```text
-SkillSync/
-│
-├── frontend/
-│   ├── index.html
-│   ├── styles.css
-│   └── script.js
-│
-├── backend/
-│   ├── app.py
-│   └── recommendation_engine.py
-│
-└── README.md
-```
-
----
 
 ## Future Enhancements
 
